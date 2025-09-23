@@ -1,175 +1,205 @@
 #include <iostream>
-#include <string>
 #include <vector>
+#include <string>
 using namespace std;
 
-class Student {
+class student
+{
 private:
-    int id;
-    string name;
-    int grade;
+    int id, grade;
+    string nameStudent;
     vector<string> courses;
 
 public:
-    Student(int id, string name, int grade) {
+    student(int id, string nameStudent, int grade)
+    {
         this->id = id;
-        this->name = name;
+        this->nameStudent = nameStudent;
         this->grade = grade;
     }
 
-
-    int getId() { return id; }
-    string getName() { return name; }
+    int getID() { return id; }
+    string getNameStudent() { return nameStudent; }
     int getGrade() { return grade; }
 
-
-    void addCourse(string course) {
+    void addCourse(string course)
+    {
         courses.push_back(course);
+        cout << "Course is added successfully\n";
     }
 
-    void deleteCourse(string course) {
-        for (int i = 0; i < courses.size(); i++) {
-            if (courses[i] == course) {
+    void deleteCourse(string course)
+    {
+        for (int i = 0; i < courses.size(); i++)
+        {
+            if (courses[i] == course)
+            {
                 courses.erase(courses.begin() + i);
-                cout << "Course deleted successfully\n";
+                cout << "Course is deleted successfully\n";
                 return;
             }
         }
-        cout << "Course not found\n";
+        cout << "Course is not found\n";
     }
 
-    void display() {
-        cout << "ID: " << id << ", Name: " << name << ", Grade: " << grade << "\nCourses: ";
-        if (courses.empty()) {
-            cout << "None";
+    void display()
+    {
+        cout << "ID: "
+            << id << "\nName: " << nameStudent << "\tGrade: " << grade << "\tCourses: \n";
+
+        if (courses.empty())
+            cout << "None\n";
+        else
+        {
+            for (int i = 0; i < courses.size(); i++)
+                cout << i + 1 << ". " << courses[i] << "\n";
         }
-        else {
-            for (int i = 0; i < courses.size(); i++) {
-                cout << courses[i] << " ";
-            }
-        }
-        cout << "\n";
     }
 };
 
-class StudentManager {
+class studentManager
+{
 private:
-    vector<Student> students;
+    vector<student> students;
 
 public:
-    void addStudent() {
+    void addStudent()
+    {
         int id, grade;
-        string name;
-        cout << "Enter ID: ";
+        string nameStudent;
+        cout << "ID of the student: ";
         cin >> id;
-        cout << "Enter Name: ";
+        cout << "Name of the student: ";
         cin.ignore();
-        getline(cin, name);
-        cout << "Enter Grade: ";
+        getline(cin, nameStudent);
+        cout << "Grade of the student: ";
         cin >> grade;
 
-        cout << "Enter Name: ";
-        cin.ignore();
-        getline(cin, name);
-        cout << "Enter Grade: ";
-        cin >> grade;
-
-
-        students.push_back(Student(id, name, grade));
-        cout << "Student added successfully\n";
+        students.push_back(student(id, nameStudent, grade));
+        cout << "Student is added successfully\n";
     }
 
-    void deleteStudent() {
+    void deleteStudent()
+    {
         int id;
-        cout << "Enter ID of student to delete: ";
+        cout << "ID of the student to delete: ";
         cin >> id;
 
-        for (int i = 0; i < students.size(); i++) {
-            if (students[i].getId() == id) {
+        for (int i = 0; i < students.size(); i++)
+        {
+            if (students[i].getID() == id)
+            {
                 students.erase(students.begin() + i);
-                cout << "Student deleted successfully\n";
+                cout << "Student is deleted successfully\n";
                 return;
             }
         }
-        cout << "Student not found!\n";
+        cout << "Student is not found\n";
     }
 
-    void addCourseToStudent() {
+    void addCourseToStudent()
+    {
         int id;
-        cout << "Enter student ID: ";
+        cout << "ID of the student to add course: ";
         cin >> id;
 
-        for (int i = 0; i < students.size(); i++) {
-            if (students[i].getId() == id) {
+        for (int i = 0; i < students.size(); i++)
+        {
+            if (students[i].getID() == id)
+            {
                 string course;
-                cout << "Enter course name: ";
+                cout << "Name of the course to add: ";
+                cin.ignore();
                 getline(cin, course);
                 students[i].addCourse(course);
-                cout << "Course added successfully\n";
                 return;
             }
         }
-        cout << "Student not found\n";
+        cout << "Student is not found\n";
     }
 
-    void deleteCourseFromStudent() {
+    void deleteCourseFromStudent()
+    {
         int id;
-        cout << "Enter student ID: ";
+        cout << "ID of the student to delete course: ";
         cin >> id;
 
-        for (int i = 0; i < students.size(); i++) {
-            if (students[i].getId() == id) {
+        for (int i = 0; i < students.size(); i++)
+        {
+            if (students[i].getID() == id)
+            {
                 string course;
-                cout << "Enter course name to delete: ";
+                cout << "Name of the course to delete: ";
+                cin.ignore();
                 getline(cin, course);
                 students[i].deleteCourse(course);
                 return;
             }
         }
-        cout << "Student not found\n";
+        cout << "Student is not found\n";
     }
 
-    void displayAllStudents() {
-        if (students.empty()) {
-            cout << "No students available.\n";
+    void displayAllStudents()
+    {
+        if (students.empty())
+        {
+            cout << "No students available\n";
             return;
         }
 
-        cout << "\n--- List of Students ---\n";
-        for (int i = 0; i < students.size(); i++) {
+        cout << "\n---- List of Students ----\n";
+        for (int i = 0; i < students.size(); i++)
+        {
             students[i].display();
         }
     }
 };
 
-void menu() {
-    StudentManager manager;
+void menu()
+{
+    studentManager manager;
     int choice;
-    do {
+
+    do
+    {
         cout << "\n===== Student Management System  =====\n";
-        cout << "1. Add Student\n";
-        cout << "2. Delete Student\n";
-        cout << "3. Add Course to Student\n";
-        cout << "4. Delete Course from Student\n";
-        cout << "5. Display All Students\n";
+        cout << "1. Add student\n";
+        cout << "2. Delete student\n";
+        cout << "3. Add course to student\n";
+        cout << "4. delete course from student\n";
+        cout << "5. Display all student\n";
         cout << "6. Exit\n";
         cout << "Enter your choice: ";
         cin >> choice;
 
-        switch (choice) {
-        case 1: manager.addStudent(); break;
-        case 2: manager.deleteStudent(); break;
-        case 3: manager.addCourseToStudent(); break;
-        case 4: manager.deleteCourseFromStudent(); break;
-        case 5: manager.displayAllStudents(); break;
-        case 6: cout << "Goodbye\n"; break;
-        default: cout << "Invalid choice\n";
+        switch (choice)
+        {
+        case 1:
+            manager.addStudent();
+            break;
+        case 2:
+            manager.deleteStudent();
+            break;
+        case 3:
+            manager.addCourseToStudent();
+            break;
+        case 4:
+            manager.deleteCourseFromStudent();
+            break;
+        case 5:
+            manager.displayAllStudents();
+            break;
+        case 6:
+            cout << "Goodbye\n";
+            break;
+        default:
+            cout << "Invalid choice\n";
         }
     } while (choice != 6);
 }
 
-
-int main() {
+int main()
+{
     menu();
     return 0;
 }
